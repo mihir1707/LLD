@@ -1,0 +1,43 @@
+----- Why do we need Factory Pattern? -----
+
+Suppose we want to create notification objects.
+Imagine our application supports 50 notification methods.
+Without Factory Pattern, our main.cpp contains: switch-case and need to write more condition
+
+
+
+
+
+----- Types of Factory Design Patterns -----
+
+Simple Factory      -   One factory method creates different objects based on input
+Factory Method      -   Subclasses decide which product to create
+Abstract Factory    -   Creates families of related objects without specifying their concrete classes
+
+
+
+
+    Strategy Pattern                            Factory Pattern
+Behavioral design pattern                   Creational design pattern
+Handles interchangeable behavior            Handles object creation
+Decides how an operation is performed       Decides which object to create
+Uses a common strategy interface            Often returns a common product interface
+Example: Send notification using SMS        Example: Create SMS strategy object
+
+
+
+
+
+----- Factory Method Pattern -----
+
+Instead of one factory deciding which object to create, different factory classes decide which object they will create.
+
+
+Example :-
+
+Suppose we have three restaurant branches:
+- Pizza Restaurant
+- Burger Restaurant
+- Sushi Restaurant
+Each restaurant has its own way of preparing food.
+Instead of having one central factory with many conditions, we give each restaurant its own creation method.

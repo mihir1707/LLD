@@ -19,7 +19,7 @@ int main(){
     cout << "1. Email Notification\n";
     cout << "2. SMS Notification\n";
     cout << "3. WhatsApp Notification\n";
-    cout << "3. Telegram Notification\n";
+    cout << "4. Telegram Notification\n";
 
 
     cout << "\nEnter your choice: ";
