@@ -9,7 +9,9 @@ using namespace std;
 
 class NotificationFactory {
 public:
-    static unique_ptr<NotificationStrategy> createNotification(const string &type);
+    virtual unique_ptr<NotificationStrategy> createNotification() const = 0;
+
+    virtual ~NotificationFactory() = default;
 };
 
 #endif

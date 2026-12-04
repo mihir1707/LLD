@@ -47,6 +47,11 @@ int main(){
 
         case 4:
             notificationContext.setStrategy(make_unique<TelegramStrategy>());
+            break;
+
+        case 5:
+            notificationContext.setStrategy(make_unique<PushNotificationStrategy>());
+            break;
 
         default:
             cout << "Invalid notification choice!\n";

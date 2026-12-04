@@ -1,7 +1,7 @@
 #include<bits/stdc++.h>
 using namespace std;
 
-#include "NotificationFactory.h"
+#include "NotificationFactories.h"
 #include "NotificationContext.h"
 
 int main(){
@@ -9,16 +9,9 @@ int main(){
     NotificationContext notificationContext;
 
     int choice;
+    bool strategySelected = false;
 
     string message = "Your order has been confirmed!";
-
-    const string notificationTypes[] = {
-        "email",
-        "sms",
-        "whatsapp",
-        "telegram",
-        "push"
-    };
 
     cout << "----- NOTIFICATION SYSTEM -----\n";
 
@@ -28,6 +21,8 @@ int main(){
     cout << "2. SMS Notification\n";
     cout << "3. WhatsApp Notification\n";
     cout << "4. Telegram Notification\n";
+    cout << "5. Push Notification\n";
+    cout << "6. Send Notification\n";
     cout << "0. Exit\n";
 
     while(true){
@@ -35,22 +30,44 @@ int main(){
         cin >> choice;
         if(!choice){
             cout << "Invalid input!\n";
-            return 1;
+            continue;
         }
 
         try{
-            if(choice>=1 && choice<=4){
-                string type = notificationTypes[choice-1];
-                auto newStrategy = NotificationFactory::createNotification(type);
-                notificationContext.setStrategy(move(newStrategy));
+            unique_ptr<NotificationFactory> factory;
+
+            switch(choice){
+                case 1:
+                    factory = make_unique<EmailFactory>();
+                    break;
+                case 2:
+                    factory = make_unique<SMSFactory>();
+                    break;
+                case 3:
+                    factory = make_unique<WhatsAppFactory>();
+                    break;
+                case 4:
+                    factory = make_unique<TelegramFactory>();
+                    break;
+                case 5:
+                    factory = make_unique<PushNotificationFactory>();
+                    break;
+                case 6:
+                    if(!strategySelected){
+                        cout << "Select a notification first!\n";
+                        continue;
+                    }
+                    notificationContext.notify(message);
+                    continue;
+                default:
+                    cout << "Invalid choice!\n";
+                    continue;
             }
-            else if(choice==0){
-                cout << "\nThank you for using Notification System!\n";
-                return 0;
-            }
-            else{
-                cout << "\nInvalid choice! Please try again.\n";
-            }
+
+            auto newStrategy = factory->createNotification();
+            notificationContext.setStrategy(move(newStrategy));
+            strategySelected = true;
+            cout << "Notification strategy changed successfully!\n" << endl;
         }
         catch(exception &error){
             cout << "\nError: " << error.what() << "\n";

@@ -26,3 +26,9 @@ void TelegramStrategy::send(const string& message) const {
     cout << "Telegram Message: " << message << endl;
     cout << "Telegram Notification Sent Successfully!\n";
 }
+
+void PushNotificationStrategy::send(const string& message) const {
+    cout << "\nSending Push Notification...\n";
+    cout << "Push Notification Message: " << message << endl;
+    cout << "Push Notification Sent Successfully!\n";
+}

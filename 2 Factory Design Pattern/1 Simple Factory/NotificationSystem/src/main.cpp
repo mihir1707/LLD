@@ -28,6 +28,7 @@ int main(){
     cout << "2. SMS Notification\n";
     cout << "3. WhatsApp Notification\n";
     cout << "4. Telegram Notification\n";
+    cout << "5. Push Notification\n";
     cout << "0. Exit\n";
 
     while(true){
@@ -39,7 +40,7 @@ int main(){
         }
 
         try{
-            if(choice>=1 && choice<=4){
+            if(choice>=1 && choice<=5){
                 string type = notificationTypes[choice-1];
                 auto newStrategy = NotificationFactory::createNotification(type);
                 notificationContext.setStrategy(move(newStrategy));

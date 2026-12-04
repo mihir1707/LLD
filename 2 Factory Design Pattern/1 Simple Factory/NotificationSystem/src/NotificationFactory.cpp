@@ -17,6 +17,9 @@ unique_ptr<NotificationStrategy> NotificationFactory::createNotification(const s
     else if(type=="telegram"){
         return make_unique<TelegramStrategy>();
     }
+    else if(type=="push"){
+        return make_unique<PushNotificationStrategy>();
+    }
     else{
         throw invalid_argument("Invalid notification type!");
     }
